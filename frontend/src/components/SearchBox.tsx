@@ -145,8 +145,8 @@ export function SearchBox({ useTrending, onSearch }: Props) {
             </div>
           ))}
           {(source || cacheNode) && (
-            <div className="suggestion-footer">
-              {source === 'cache' ? '⚡ cache hit' : '🌳 trie lookup'}
+            <div className="suggestion-footer" data-source={source ?? undefined}>
+              {source === 'cache' ? '⚡ cache hit' : '◈ trie lookup'}
               {cacheNode && <span className="cache-node"> · {cacheNode}</span>}
             </div>
           )}
