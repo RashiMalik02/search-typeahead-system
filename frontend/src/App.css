@@ -1,0 +1,304 @@
+/* ── Reset ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Layout ────────────────────────────────────────── */
+.app {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+.header {
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+  color: white;
+  margin: 0 -16px 32px;
+  padding: 0 16px;
+}
+
+.header-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.header-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: white;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Toggle ────────────────────────────────────────── */
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.toggle-checkbox { display: none; }
+
+.toggle-track {
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 10px;
+  position: relative;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.toggle-track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.toggle-checkbox:checked + .toggle-track { background: rgba(255,255,255,0.6); }
+.toggle-checkbox:checked + .toggle-track::after { transform: translateX(16px); }
+
+.toggle-text { font-size: 0.85rem; color: rgba(255,255,255,0.9); }
+
+/* ── Search box ────────────────────────────────────── */
+.search-box-container { position: relative; }
+
+.search-input-wrapper {
+  display: flex;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  background: white;
+}
+
+.search-input {
+  flex: 1;
+  padding: 16px 20px;
+  font-size: 1.05rem;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #1e293b;
+  min-width: 0;
+}
+
+.search-input::placeholder { color: #94a3b8; }
+
+.search-button {
+  padding: 0 24px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+
+.search-button:hover { background: #2563eb; }
+.search-button:active { background: #1d4ed8; }
+
+/* ── Suggestions dropdown ──────────────────────────── */
+.suggestions-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+  z-index: 200;
+  animation: dropdown-in 0.12s ease;
+}
+
+@keyframes dropdown-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.suggestion-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 20px;
+  cursor: pointer;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background 0.1s;
+}
+
+.suggestion-item:last-child { border-bottom: none; }
+
+.suggestion-item:hover,
+.suggestion-item.active {
+  background: #eff6ff;
+}
+
+.suggestion-item.suggestion-empty,
+.suggestion-item.suggestion-error {
+  cursor: default;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.suggestion-item.suggestion-error { color: #ef4444; }
+
+.suggestion-query { font-size: 0.95rem; color: #1e293b; }
+.suggestion-query strong { color: #3b82f6; font-weight: 700; }
+.suggestion-count { font-size: 0.8rem; color: #94a3b8; font-variant-numeric: tabular-nums; }
+
+.suggestion-meta {
+  padding: 10px 20px;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.suggestion-footer {
+  padding: 7px 20px;
+  font-size: 0.75rem;
+  color: #cbd5e1;
+  background: #f8fafc;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cache-node { font-family: monospace; }
+
+.loading-dots::after {
+  content: '';
+  animation: dots 1s steps(3, end) infinite;
+}
+@keyframes dots {
+  0%   { content: ''; }
+  33%  { content: '.'; }
+  66%  { content: '..'; }
+  100% { content: '...'; }
+}
+
+/* ── Search result ─────────────────────────────────── */
+.search-result {
+  padding: 14px 20px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  color: #15803d;
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: slide-in 0.2s ease;
+}
+
+.search-result-icon { font-size: 1rem; }
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Trending ──────────────────────────────────────── */
+.trending {
+  background: white;
+  border-radius: 14px;
+  padding: 20px 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+}
+
+.trending-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+}
+
+.trending-empty {
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+.trending-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.trending-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.trending-item:hover { background: #f8fafc; }
+
+.trending-rank {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  font-weight: 700;
+  min-width: 28px;
+  font-variant-numeric: tabular-nums;
+}
+
+.trending-query {
+  flex: 1;
+  font-size: 0.95rem;
+  color: #1e293b;
+}
+
+.trending-score {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-family: monospace;
+}
+
+/* ── Footer ────────────────────────────────────────── */
+.footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.footer a {
+  color: #94a3b8;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.footer a:hover { color: #3b82f6; }
